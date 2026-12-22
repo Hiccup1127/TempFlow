@@ -14,8 +14,11 @@
 		<ul class="nav">
 		{% if request.user.is_authenticated %}
 			<h4>hello, {{ user.username }}</h4>
-			<a href="{% url 'log-out' %}" class="danger">Log out</a>
-			<a href="{% url 'account' user.pk %}">My Account</a>
+			<form action="{% url 'log-out' %}" method="POST" class="link">
+				{% csrf_token %}
+				<input class="danger article-delete-link" type="Submit" value="Log out">
+			</form>
+			<a href="{% url 'account' %}">My Account</a>
 			<a href="{% url 'article_create' %}" class="good">Create a post</a>
 		{% else %}
 			<a href="{% url 'log-in' %}">Log in</a>

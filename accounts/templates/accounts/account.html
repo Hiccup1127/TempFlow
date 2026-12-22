@@ -13,16 +13,14 @@
 {% block content %}
 
 <div class="messages">
-{% if messages %}
-{% for m in messages %}<p>{{m}}</p>{% endfor %}
-{% endif %}
+{{form.errors}}
 </div>
 
 <form action="#" method="POST">
 	{% csrf_token %}
 	{{form}}
 	<button type="Submit">Save</button>
-	<a href="{% url 'set-new-password' user.id %}">Change the password</a>
+	<a href="{% url 'set-new-password' %}">Change the password</a>
 </form>
 
 <div class="article-list">
