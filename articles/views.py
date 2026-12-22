@@ -23,7 +23,7 @@ def create_article_view(request):
 		if form.is_valid():
 			post = form.save(commit=False)
 			post.author = request.user
-			form.save()
+			post.save()
 			return redirect("home")
 		else:
 			print(form.errors())
@@ -64,10 +64,13 @@ def article_view(request, url):
 
 @login_required
 def delete_article_view(request, url):
+	if request.method!="POST":
+		return redirect("article", url)
+
 	article = Article.objects.get(url=url)
-	if request.user==article.author:
-		article.delete()
-		return redirect("home")
-	else:
+	if request.user!=article.author:
 		messages.info(request, "You're not allowed to do that. you butt.")
 		return redirect("account", request.user.pk)
+
+	article.delete()
+	return redirect("home")	

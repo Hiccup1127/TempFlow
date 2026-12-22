@@ -98,6 +98,15 @@ header h1 a {
 	flex-direction: column;
 }
 
+.article-delete-link {
+	background-color: none;
+	background: none;
+	border: none;
+	font-size: 1.2rem;
+	font-family: serif;
+	transition: .1s;
+}
+
 
 .messages {
 	display: flex;

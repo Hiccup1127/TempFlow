@@ -6,6 +6,7 @@ form, div {
 	align-items: start;
 	gap: 10px;
 }
+.link, .link input{margin: 0; padding: 0}
 
 input, button {
 	padding: 0.5rem;

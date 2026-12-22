@@ -17,7 +17,10 @@
 	</div>
 	{% if request.user.is_authenticated and request.user == post.author %}
 	<div class="links">
-		<a href="{% url 'article_delete' post.url %}" class="danger">Delete an Article</a>
+		<form action="{% url 'article_delete' post.url %}" method="POST">
+			{% csrf_token %}
+			<input class="danger article-delete-link" type="Submit" value="Delete an Article">
+		</form>
 		<a href="{% url 'article_update' post.url %}">Update an Article</a>
 	</div>
 	{% endif %}
