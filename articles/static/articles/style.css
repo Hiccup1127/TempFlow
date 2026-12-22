@@ -1,0 +1,109 @@
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+a {
+	list-style: none;
+	text-decoration: none;
+	color: inherit;
+	transition: .1s;
+}
+
+a:hover {
+	color: #00f;
+}
+.danger:hover {color: red;}
+.good:hover {color: green;}
+
+body {
+	width: 100%;
+	max-width: 1200px;
+	margin: 0 auto;
+}
+
+
+header {
+	padding: 0.5rem;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	border-bottom: 1px solid #000;
+}
+
+header h1 {
+	font-size: 2.5rem;
+}
+
+header h1 a {
+	transition: .3s;
+}
+
+.nav {
+	display: flex;
+	gap: 20px;
+	font-size: 1.2rem;
+}
+
+
+.cards {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, 400px);
+	margin: 10px;
+	gap: 10px;
+}
+
+.card {
+	padding: 1rem 2rem;
+	border: 1px solid #555;
+	border-radius: 5px;
+	font-size: 1.05rem;
+}
+
+.card h3 {
+	font-size: 1.5rem;
+}
+
+.card .description {
+	max-height: 60px;
+	overflow: hidden;
+}
+
+
+.article {
+	padding: 2rem 3rem;
+	font-size: 1.1rem;
+}
+
+.article h3 {
+	font-size: 1.9rem;
+}
+
+.article .text {
+	white-space: pre-wrap;
+	padding: 1.5rem 0.5rem;
+	background-color: #f1f1f1;
+}
+
+.article .meta {
+	display: flex;
+	font-size: 1rem;
+	gap: 30px;
+	padding: 1.5rem 0;
+}
+
+.links {
+	display: flex;
+	flex-direction: column;
+}
+
+
+.messages {
+	display: flex;
+	flex-direction: column;
+	align-items: start;
+	margin: 10px;
+	font-size: 1.2rem;
+	color: red;
+}

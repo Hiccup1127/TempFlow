@@ -1,0 +1,25 @@
+{% extends 'articles/index.html' %}
+{% load static %}
+
+{% block style %}
+<link rel="stylesheet" href="{% static 'accounts/account_forms.css' %}">
+{% endblock %}
+
+{% block head %}<title>Create an article</title>{% endblock %}
+
+
+{% block content %}
+
+<div class="messages">
+	{% if messages %}
+	{% for m in messages %}<p>{{m}}</p>{% endfor %}
+	{% endif %}
+</div>
+
+<form action="#" method="POST">
+	{% csrf_token %}
+	{{form}}
+	<button type="Submit">Create</button>
+</form>
+
+{% endblock %}

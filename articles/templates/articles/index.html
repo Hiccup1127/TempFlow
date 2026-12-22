@@ -1,0 +1,49 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<link rel="stylesheet" href="{% static 'articles/style.css' %}">
+	{% block style %}{% endblock %}
+	{% block head %}<title>Temp</title>{% endblock %}
+</head>
+<body>
+	<header>
+		<h1><a href="{% url 'home' %}">Temp</a></h1>
+		<ul class="nav">
+		{% if request.user.is_authenticated %}
+			<h4>hello, {{ user.username }}</h4>
+			<a href="{% url 'log-out' %}" class="danger">Log out</a>
+			<a href="{% url 'account' user.pk %}">My Account</a>
+			<a href="{% url 'article_create' %}" class="good">Create a post</a>
+		{% else %}
+			<a href="{% url 'log-in' %}">Log in</a>
+			<a href="{% url 'sign-up' %}">Sign Up</a>
+		{% endif %}
+		</ul>
+	</header>
+	
+	{% block content %}
+		<main>
+			<div class="messages">
+				{% if messages %}
+				{% for m in messages %}<p>{{m}}</p>{% endfor %}
+				{% endif %}
+			</div>
+
+			<div class="cards">
+				{% for post in posts %}
+				<div class="card">
+					<!-- <img src="" alt=""> -->
+					<h3><a href="{% url 'article' post.url %}">{{post.title}}</a></h3>
+					<p class="description">{{post.text}}</p>
+					<p>{{post.date}}</p>
+					<i>{{post.author.username}}</i>
+				</div>
+			{% endfor %}
+			</div>
+		</main>
+	{% endblock %}
+</body>
+</html>

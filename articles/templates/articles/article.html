@@ -1,0 +1,26 @@
+{% extends 'articles/index.html' %}
+
+
+{% block head %}<title>Login</title>{% endblock %}
+
+
+{% block content %}
+
+<div class="article">
+	<img src="" alt="">
+	{{post.image}}
+	<h3>{{post.title}}</h3>
+	<p class="text">{{post.text}}</p>
+	<div class="meta">
+		<p>{{post.author.username}}</p>'
+		<p>{{post.date}}</p>
+	</div>
+	{% if request.user.is_authenticated and request.user == post.author %}
+	<div class="links">
+		<a href="{% url 'article_delete' post.url %}" class="danger">Delete an Article</a>
+		<a href="{% url 'article_update' post.url %}">Update an Article</a>
+	</div>
+	{% endif %}
+</div>
+
+{% endblock %}
